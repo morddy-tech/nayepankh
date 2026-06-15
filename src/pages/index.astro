@@ -1,0 +1,184 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Button from '@components/Button.vue';
+import Card from '@components/Card.vue';
+import CTABlock from '@components/CTABlock.vue';
+
+const title = 'Welcome to NayePankh Foundation';
+const description = 'A UP Government registered NGO dedicated to uplifting underprivileged communities through education, healthcare, and sustainable development.';
+---
+
+<BaseLayout {title} {description}>
+  <!-- Hero Section -->
+  <section class="relative bg-gradient-to-r from-primary-600 to-primary-400 text-white py-24 md:py-32 overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full mix-blend-multiply filter blur-3xl"></div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 bg-secondary-300 rounded-full mix-blend-multiply filter blur-3xl"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+            It's that easy to bring a Smile on Their Faces
+          </h1>
+          <p class="text-xl text-primary-100 mb-8">
+            We don't ask for much, just help us with what you can - Be it Money, Skill or Your Time
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <Button client:load variant="primary" size="lg">
+              <a href="/donate" class="flex items-center gap-2">
+                🤝 Donate Now
+              </a>
+            </Button>
+            <Button client:load variant="outline" size="lg">
+              <a href="/about-us" class="flex items-center gap-2">
+                Learn More →
+              </a>
+            </Button>
+          </div>
+        </div>
+        <div class="hidden md:block">
+          <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-2xl p-8 border border-white border-opacity-20">
+            <div class="w-full h-64 bg-gradient-to-br from-white to-primary-100 rounded-xl flex items-center justify-center text-6xl">
+              🌟
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="py-16 md:py-24 bg-neutral-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl md:text-5xl font-bold text-neutral-900 mb-4">About NayePankh Foundation</h2>
+        <p class="text-lg text-neutral-600 max-w-2xl mx-auto">Think global, Act local.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <Card
+          client:load
+          title="Our Mission"
+          description="Empower underprivileged communities through education, healthcare, and sustainable development initiatives."
+          icon="🎯"
+        />
+        <Card
+          client:load
+          title="Our Vision"
+          description="A society where every individual has equal opportunities to thrive and contribute to their community."
+          icon="🌍"
+        />
+        <Card
+          client:load
+          title="Our Values"
+          description="Transparency, accountability, compassion, and commitment to sustainable impact in everything we do."
+          icon="❤️"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Metrics -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl md:text-5xl font-bold text-center text-neutral-900 mb-16">Our Impact</h2>
+
+      <div class="grid md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="text-5xl md:text-6xl font-bold text-primary-600 mb-2">1000+</div>
+          <p class="text-lg text-neutral-600">Lives Transformed</p>
+        </div>
+        <div class="text-center">
+          <div class="text-5xl md:text-6xl font-bold text-secondary-600 mb-2">50+</div>
+          <p class="text-lg text-neutral-600">Projects Completed</p>
+        </div>
+        <div class="text-center">
+          <div class="text-5xl md:text-6xl font-bold text-accent-600 mb-2">200+</div>
+          <p class="text-lg text-neutral-600">Active Team Members</p>
+        </div>
+        <div class="text-center">
+          <div class="text-5xl md:text-6xl font-bold text-primary-600 mb-2">5+</div>
+          <p class="text-lg text-neutral-600">Cities Covered</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Initiatives -->
+  <section class="py-16 md:py-24 bg-neutral-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl md:text-5xl font-bold text-center text-neutral-900 mb-16">What We Do</h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <Card
+          client:load
+          title="Education"
+          description="Providing quality education and vocational training to underprivileged youth, empowering them for a better future."
+          icon="📚"
+        />
+        <Card
+          client:load
+          title="Healthcare"
+          description="Ensuring access to basic healthcare services and health awareness programs in underserved communities."
+          icon="⚕️"
+        />
+        <Card
+          client:load
+          title="Community Support"
+          description="Emergency relief, food distribution, and support during natural disasters and crises."
+          icon="🤝"
+        />
+        <Card
+          client:load
+          title="Women Empowerment"
+          description="Skill development, financial literacy, and support programs for women's economic independence."
+          icon="👩‍💼"
+        />
+        <Card
+          client:load
+          title="Environmental Action"
+          description="Tree plantation drives, waste management awareness, and sustainability initiatives."
+          icon="🌱"
+        />
+        <Card
+          client:load
+          title="Youth Programs"
+          description="Mentorship, leadership development, and career guidance for young change-makers."
+          icon="🚀"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder Message -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="bg-gradient-to-br from-primary-50 to-secondary-50 rounded-2xl p-12 border border-primary-200">
+        <h3 class="text-2xl font-bold text-neutral-900 mb-6">A Message from Our Founder</h3>
+        <blockquote class="text-lg text-neutral-700 leading-relaxed mb-6 italic">
+          "If we all do something, then together there is no problem that we cannot solve!"
+        </blockquote>
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 bg-primary-300 rounded-full flex items-center justify-center text-3xl">👨‍💼</div>
+          <div>
+            <p class="font-semibold text-neutral-900">Prashant Shukla</p>
+            <p class="text-neutral-600">Founder & President, NayePankh Foundation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join CTA Section -->
+  <CTABlock
+    client:load
+    headline="Ready to Make a Difference?"
+    subheadline="Join our team and help us create positive change in communities that need it most."
+    buttons={[
+      { id: '1', label: 'Join Our Team', href: '/donate', variant: 'primary', size: 'lg' },
+      { id: '2', label: 'Donate Now', href: '/donate', variant: 'secondary', size: 'lg' }
+    ]}
+  />
+</BaseLayout>

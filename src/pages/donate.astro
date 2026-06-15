@@ -1,0 +1,142 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Button from '@components/Button.vue';
+
+const title = 'Donate - NayePankh Foundation';
+const description = 'Make a donation to support our programs and help us uplift underprivileged communities.';
+---
+
+<BaseLayout {title} {description}>
+  <!-- Hero -->
+  <section class="bg-secondary-600 text-white py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Support Our Cause</h1>
+      <p class="text-xl text-secondary-100">Your generosity creates lasting change.</p>
+    </div>
+  </section>
+
+  <!-- Donation Info -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12 items-start">
+        <!-- Donation Info -->
+        <div>
+          <h2 class="text-3xl font-bold mb-6">Why Your Donation Matters</h2>
+          <div class="space-y-4 mb-8">
+            <div class="flex gap-4">
+              <span class="text-2xl">💰</span>
+              <div>
+                <h4 class="font-semibold text-neutral-900">100% Tax Deductible</h4>
+                <p class="text-neutral-600 text-sm">Registered under Section 80G & 12A of the Income Tax Act.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <span class="text-2xl">🎯</span>
+              <div>
+                <h4 class="font-semibold text-neutral-900">Direct Impact</h4>
+                <p class="text-neutral-600 text-sm">Every rupee directly supports our programs and communities.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <span class="text-2xl">📊</span>
+              <div>
+                <h4 class="font-semibold text-neutral-900">Transparent Reporting</h4>
+                <p class="text-neutral-600 text-sm">Regular updates on how your donation is making a difference.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <span class="text-2xl">🤝</span>
+              <div>
+                <h4 class="font-semibold text-neutral-900">Multiple Ways to Help</h4>
+                <p class="text-neutral-600 text-sm">Donate money, your time, or your skills to our cause.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Donation Amount Selection -->
+        <div class="bg-neutral-50 rounded-2xl p-8 border border-neutral-200">
+          <h3 class="text-2xl font-bold mb-6">Select Your Donation</h3>
+
+          <!-- Quick Amount Buttons -->
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <button
+              class="p-4 border-2 border-neutral-300 rounded-lg font-semibold text-center hover:border-primary-500 hover:bg-primary-50 transition-all"
+            >
+              ₹100
+            </button>
+            <button
+              class="p-4 border-2 border-neutral-300 rounded-lg font-semibold text-center hover:border-primary-500 hover:bg-primary-50 transition-all"
+            >
+              ₹500
+            </button>
+            <button
+              class="p-4 border-2 border-neutral-300 rounded-lg font-semibold text-center hover:border-primary-500 hover:bg-primary-50 transition-all"
+            >
+              ₹1000
+            </button>
+            <button
+              class="p-4 border-2 border-neutral-300 rounded-lg font-semibold text-center hover:border-primary-500 hover:bg-primary-50 transition-all"
+            >
+              ₹5000
+            </button>
+          </div>
+
+          <!-- Custom Amount -->
+          <div class="mb-6">
+            <label class="block text-sm font-medium text-neutral-700 mb-2">Custom Amount (₹)</label>
+            <input
+              type="number"
+              placeholder="Enter amount"
+              class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
+            />
+          </div>
+
+          <!-- Donation Type -->
+          <div class="mb-6">
+            <label class="block text-sm font-medium text-neutral-700 mb-3">Donation Type</label>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3">
+                <input type="radio" name="donationType" value="onetime" checked class="w-4 h-4" />
+                <span class="text-neutral-700">One-Time Donation</span>
+              </label>
+              <label class="flex items-center gap-3">
+                <input type="radio" name="donationType" value="monthly" class="w-4 h-4" />
+                <span class="text-neutral-700">Monthly Recurring</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Donate Button -->
+          <Button client:load variant="primary" size="lg">
+            <span class="w-full text-center">Proceed to Payment →</span>
+          </Button>
+
+          <p class="text-xs text-neutral-600 text-center mt-4">
+            Your payment is secure and encrypted. Tax receipt will be sent to your email.
+          </p>
+        </div>
+      </div>
+
+      <!-- Impact Stories -->
+      <div class="mt-20 pt-12 border-t border-neutral-200">
+        <h2 class="text-3xl font-bold mb-8 text-center">See Your Impact in Action</h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-neutral-50 rounded-lg p-8">
+            <div class="text-4xl font-bold text-primary-600 mb-2">₹500</div>
+            <p class="text-neutral-700">Provides educational materials for one child for a month</p>
+          </div>
+          <div class="bg-neutral-50 rounded-lg p-8">
+            <div class="text-4xl font-bold text-secondary-600 mb-2">₹2,000</div>
+            <p class="text-neutral-700">Sponsors a health camp for an entire community</p>
+          </div>
+          <div class="bg-neutral-50 rounded-lg p-8">
+            <div class="text-4xl font-bold text-accent-600 mb-2">₹10,000</div>
+            <p class="text-neutral-700">Funds vocational training for underprivileged youth</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

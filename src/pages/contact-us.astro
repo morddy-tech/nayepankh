@@ -1,0 +1,99 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ContactForm from '@components/ContactForm.vue';
+import { SITE_CONFIG } from '@config/site';
+
+const title = 'Contact Us - NayePankh Foundation';
+const description = 'Get in touch with NayePankh Foundation. We\'d love to hear from you about how we can work together.';
+---
+
+<BaseLayout {title} {description}>
+  <!-- Hero -->
+  <section class="bg-accent-600 text-white py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Contact Us</h1>
+      <p class="text-xl text-accent-100">We'd love to hear from you. Reach out to us anytime.</p>
+    </div>
+  </section>
+
+  <!-- Contact Info & Form -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12">
+        <!-- Contact Information -->
+        <div>
+          <h2 class="text-3xl font-bold mb-8">Get in Touch</h2>
+
+          <!-- Email -->
+          <div class="mb-8">
+            <h3 class="text-lg font-semibold text-neutral-900 mb-2 flex items-center gap-3">
+              <span class="text-2xl">📧</span>
+              Email
+            </h3>
+            <a href={`mailto:${SITE_CONFIG.contact.email}`} class="text-primary-600 hover:text-primary-700 text-lg">
+              {SITE_CONFIG.contact.email}
+            </a>
+          </div>
+
+          <!-- Phone -->
+          <div class="mb-8">
+            <h3 class="text-lg font-semibold text-neutral-900 mb-2 flex items-center gap-3">
+              <span class="text-2xl">📱</span>
+              Phone
+            </h3>
+            <a href={`tel:${SITE_CONFIG.contact.phone}`} class="text-primary-600 hover:text-primary-700 text-lg">
+              {SITE_CONFIG.contact.phone}
+            </a>
+          </div>
+
+          <!-- Address -->
+          <div class="mb-8">
+            <h3 class="text-lg font-semibold text-neutral-900 mb-2 flex items-center gap-3">
+              <span class="text-2xl">📍</span>
+              Address
+            </h3>
+            <p class="text-neutral-700">{SITE_CONFIG.contact.address}</p>
+          </div>
+
+          <!-- Social Media -->
+          <div class="mt-12 pt-8 border-t border-neutral-200">
+            <h3 class="text-lg font-semibold text-neutral-900 mb-4">Follow Us</h3>
+            <div class="flex gap-4">
+              <a href={SITE_CONFIG.socialMediaUrl.facebook} target="_blank" rel="noopener noreferrer" class="text-neutral-600 hover:text-primary-600 transition-colors">
+                <span class="text-2xl">f</span>
+              </a>
+              <a href={SITE_CONFIG.socialMediaUrl.instagram} target="_blank" rel="noopener noreferrer" class="text-neutral-600 hover:text-primary-600 transition-colors">
+                <span class="text-2xl">📷</span>
+              </a>
+              <a href={SITE_CONFIG.socialMediaUrl.twitter} target="_blank" rel="noopener noreferrer" class="text-neutral-600 hover:text-primary-600 transition-colors">
+                <span class="text-2xl">𝕏</span>
+              </a>
+              <a href={SITE_CONFIG.socialMediaUrl.linkedin} target="_blank" rel="noopener noreferrer" class="text-neutral-600 hover:text-primary-600 transition-colors">
+                <span class="text-2xl">in</span>
+              </a>
+              <a href={SITE_CONFIG.socialMediaUrl.youtube} target="_blank" rel="noopener noreferrer" class="text-neutral-600 hover:text-primary-600 transition-colors">
+                <span class="text-2xl">▶️</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="bg-neutral-50 rounded-2xl p-8 border border-neutral-200">
+          <h2 class="text-3xl font-bold mb-8">Send us a Message</h2>
+          <ContactForm client:load />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section (placeholder) -->
+  <section class="py-16 md:py-24 bg-neutral-100">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-center">Find Us</h2>
+      <div class="bg-neutral-300 rounded-lg h-96 flex items-center justify-center">
+        <p class="text-neutral-700 text-lg">📍 Map Integration Coming Soon</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

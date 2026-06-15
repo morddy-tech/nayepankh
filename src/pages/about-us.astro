@@ -1,0 +1,102 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Card from '@components/Card.vue';
+import Button from '@components/Button.vue';
+
+const title = 'About Us - NayePankh Foundation';
+const description = 'Learn more about NayePankh Foundation, our mission, values, and the impact we\'re creating in communities across India.';
+---
+
+<BaseLayout {title} {description}>
+  <!-- Hero -->
+  <section class="bg-primary-600 text-white py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">About NayePankh Foundation</h1>
+      <p class="text-xl text-primary-100">Empowering communities, transforming lives.</p>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="py-16 md:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="prose prose-lg max-w-none">
+        <h2 class="text-3xl font-bold mb-6">Our Story</h2>
+        <p class="text-neutral-700 mb-6 leading-relaxed">
+          NayePankh Foundation is a student-led, non-governmental organization with a strong desire to help society and make it
+          a better place for all. We believe in the power of collective action and the principle that "If we all do something,
+          then together there is no problem that we cannot solve!"
+        </p>
+        <p class="text-neutral-700 mb-6 leading-relaxed">
+          Operating across Kanpur, Ghaziabad, and various other cities in Uttar Pradesh, we are committed to creating positive
+          change and empowering communities through education, healthcare, and sustainable development initiatives.
+        </p>
+
+        <h2 class="text-3xl font-bold mb-6 mt-12">Our Focus Areas</h2>
+        <div class="grid md:grid-cols-2 gap-8 my-8">
+          <Card
+            client:load
+            title="Education"
+            description="Quality education is the foundation of empowerment. We provide scholarships, vocational training, and mentorship to students from disadvantaged backgrounds."
+          />
+          <Card
+            client:load
+            title="Healthcare"
+            description="We organize health camps, awareness programs, and provide access to basic medical services in underserved communities."
+          />
+          <Card
+            client:load
+            title="Community Development"
+            description="From emergency relief to sustainable infrastructure projects, we support communities in building a better future."
+          />
+          <Card
+            client:load
+            title="Youth Empowerment"
+            description="We nurture young leaders and changemakers through mentorship, skill development, and career guidance programs."
+          />
+        </div>
+
+        <h2 class="text-3xl font-bold mb-6 mt-12">Why Support Us?</h2>
+        <ul class="space-y-4 mb-6">
+          <li class="flex gap-4">
+            <span class="text-2xl">✅</span>
+            <span class="text-neutral-700">
+              <strong>Transparent & Accountable:</strong> Your donations are tax-deductible under Section 80G and 12A.
+            </span>
+          </li>
+          <li class="flex gap-4">
+            <span class="text-2xl">✅</span>
+            <span class="text-neutral-700">
+              <strong>Direct Impact:</strong> Every rupee goes directly to programs that help communities in need.
+            </span>
+          </li>
+          <li class="flex gap-4">
+            <span class="text-2xl">✅</span>
+            <span class="text-neutral-700">
+              <strong>Volunteer-Driven:</strong> Our dedicated team ensures maximum resources reach those in need.
+            </span>
+          </li>
+          <li class="flex gap-4">
+            <span class="text-2xl">✅</span>
+            <span class="text-neutral-700">
+              <strong>Proven Track Record:</strong> Over 1000 lives transformed through our initiatives.
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- CTA -->
+      <div class="mt-16 bg-gradient-to-r from-primary-50 to-secondary-50 rounded-2xl p-8 md:p-12 border border-primary-200 text-center">
+        <h3 class="text-2xl md:text-3xl font-bold text-neutral-900 mb-4">Ready to Join Us?</h3>
+        <p class="text-lg text-neutral-700 mb-8">Be part of our mission to create positive change in communities.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button client:load variant="primary" size="lg">
+            <a href="/donate">Donate Now</a>
+          </Button>
+          <Button client:load variant="outline" size="lg">
+            <a href="/contact-us">Get Involved</a>
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
